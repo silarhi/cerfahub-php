@@ -16,6 +16,9 @@ namespace Silarhi\CerfaHub;
 use Closure;
 use Http\Discovery\Psr17FactoryDiscovery;
 use Http\Discovery\Psr18ClientDiscovery;
+
+use function is_string;
+
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\StreamFactoryInterface;
@@ -26,6 +29,7 @@ use Silarhi\CerfaHub\Internal\Http;
 use Silarhi\CerfaHub\Internal\Json;
 use Silarhi\CerfaHub\Internal\TokenProvider;
 use Silarhi\CerfaHub\Internal\Transport;
+use stdClass;
 
 final readonly class Client
 {
@@ -97,6 +101,49 @@ final readonly class Client
     public function schema(string $numero, string $version = 'latest'): array
     {
         return Json::object($this->http->json('GET', $this->path($numero, $version) . '/schema'));
+    }
+
+    /**
+     * @param array<array-key, mixed>|object $data
+     *
+     * @return array{valid: bool, cerfa: string, version: string}
+     *
+     * @throws ApiException
+     * @throws TransportException
+     */
+    public function validate(string $numero, string $version, array|object $data): array
+    {
+        $answer = Json::object($this->http->json('POST', $this->path($numero, $version) . '/validate', ['Content-Type' => 'application/json'], $this->encode($data)));
+
+        return [
+            'valid' => true === ($answer['valid'] ?? null),
+            'cerfa' => is_string($answer['cerfa'] ?? null) ? $answer['cerfa'] : '',
+            'version' => is_string($answer['version'] ?? null) ? $answer['version'] : '',
+        ];
+    }
+
+    /**
+     * @param array<array-key, mixed>|object $data
+     *
+     * @throws ApiException
+     * @throws TransportException
+     */
+    public function generate(string $numero, string $version, array|object $data, bool $storeDocument = true): GeneratedPdf
+    {
+        $headers = ['Content-Type' => 'application/json', 'Accept' => 'application/pdf, application/problem+json'];
+        if (!$storeDocument) {
+            $headers['X-Store-Document'] = 'false';
+        }
+
+        return GeneratedPdf::fromResponse($this->http->send('POST', $this->path($numero, $version) . '/generate', $headers, $this->encode($data)));
+    }
+
+    /**
+     * @param array<array-key, mixed>|object $data
+     */
+    private function encode(array|object $data): string
+    {
+        return json_encode([] === $data ? new stdClass() : $data, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES);
     }
 
     private function path(string $numero, string $version): string
