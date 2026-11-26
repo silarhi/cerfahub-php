@@ -89,6 +89,7 @@ Toutes les exceptions implémentent `Silarhi\CerfaHub\Exception\CerfaHubExceptio
 | `GoneException`             | 410     | version retirée                                              |
 | `ApiException`              | autre   | 400, 406, 413, 5xx                                           |
 | `TransportException`        |         | l'API n'a pas pu être jointe                                 |
+| `UnexpectedResponseException` |       | une réponse qui n'est pas celle de l'API (proxy, mauvaise URL) |
 
 Une erreur 422 donne chaque champ en cause, pour l'afficher sous le bon champ de votre formulaire :
 

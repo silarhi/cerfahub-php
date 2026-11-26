@@ -20,11 +20,13 @@ use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
 use Silarhi\CerfaHub\Exception\ApiException;
 use Silarhi\CerfaHub\Exception\AuthenticationException;
+use Silarhi\CerfaHub\Exception\CerfaHubException;
 use Silarhi\CerfaHub\Exception\GoneException;
 use Silarhi\CerfaHub\Exception\NotAvailableException;
 use Silarhi\CerfaHub\Exception\NotFoundException;
 use Silarhi\CerfaHub\Exception\PaymentRequiredException;
 use Silarhi\CerfaHub\Exception\RateLimitException;
+use Silarhi\CerfaHub\Exception\UnexpectedResponseException;
 use Silarhi\CerfaHub\Exception\ValidationException;
 use Silarhi\CerfaHub\Tests\Support\MockHttp;
 use Silarhi\CerfaHub\Violation;
@@ -101,6 +103,29 @@ final class ErrorsTest extends TestCase
         self::assertSame(413, $exception->getStatus());
         self::assertSame([], $exception->getProblem());
         self::assertSame('HTTP 413', $exception->getMessage());
+    }
+
+    public function testASuccessThatIsNotJsonIsAnUnexpectedResponse(): void
+    {
+        $mock = new MockClient();
+        $mock->addResponse(new Response(200, ['Content-Type' => 'text/html'], '<html>Portail captif</html>'));
+
+        try {
+            MockHttp::client($mock)->cerfa('15776');
+            self::fail('No exception');
+        } catch (CerfaHubException $exception) {
+            self::assertInstanceOf(UnexpectedResponseException::class, $exception);
+        }
+    }
+
+    public function testATokenAnswerWithoutTokenIsAnUnexpectedResponse(): void
+    {
+        $mock = new MockClient();
+        $mock->addResponse(MockHttp::json(200, ['token_type' => 'Bearer']));
+
+        $this->expectException(UnexpectedResponseException::class);
+
+        MockHttp::client($mock)->versions('15776');
     }
 
     private function call(ResponseInterface $response): ApiException

@@ -62,6 +62,6 @@ final readonly class Http
     {
         $response = $this->send($method, $path, ['Accept' => 'application/json'] + $headers, $body, $authenticated);
 
-        return json_decode((string) $response->getBody(), true, 512, \JSON_THROW_ON_ERROR);
+        return Json::decode((string) $response->getBody());
     }
 }

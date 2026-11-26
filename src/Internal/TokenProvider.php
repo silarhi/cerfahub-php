@@ -20,7 +20,7 @@ use function is_int;
 use function is_string;
 
 use Psr\SimpleCache\CacheInterface;
-use UnexpectedValueException;
+use Silarhi\CerfaHub\Exception\UnexpectedResponseException;
 
 /**
  * @internal
@@ -85,9 +85,9 @@ final class TokenProvider
             'client_id' => $this->clientId,
             'client_secret' => $this->clientSecret,
         ]));
-        $body = json_decode((string) $response->getBody(), true, 512, \JSON_THROW_ON_ERROR);
+        $body = Json::decode((string) $response->getBody());
         if (!is_array($body) || !is_string($body['access_token'] ?? null) || !is_int($body['expires_in'] ?? null)) {
-            throw new UnexpectedValueException('The token endpoint answered without access_token or expires_in');
+            throw new UnexpectedResponseException('The token endpoint answered without access_token or expires_in');
         }
 
         $lifetime = max(0, $body['expires_in'] - self::MARGIN);
