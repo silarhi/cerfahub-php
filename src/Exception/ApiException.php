@@ -19,6 +19,7 @@ use function is_string;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
+use Silarhi\CerfaHub\Internal\Json;
 
 class ApiException extends RuntimeException implements CerfaHubException
 {
@@ -46,6 +47,12 @@ class ApiException extends RuntimeException implements CerfaHubException
         $requestId = $response->getHeaderLine('X-Request-Id');
         $class = match ($status) {
             401, 403 => AuthenticationException::class,
+            402 => PaymentRequiredException::class,
+            404 => NotFoundException::class,
+            409 => NotAvailableException::class,
+            410 => GoneException::class,
+            422 => ValidationException::class,
+            429 => RateLimitException::class,
             default => self::class,
         };
 
@@ -96,12 +103,7 @@ class ApiException extends RuntimeException implements CerfaHubException
             return [];
         }
 
-        if (!is_array($decoded) || array_is_list($decoded)) {
-            return [];
-        }
-
-        /* @var array<string, mixed> $decoded */
-        return $decoded;
+        return is_array($decoded) && !array_is_list($decoded) ? Json::object($decoded) : [];
     }
 
     /**
