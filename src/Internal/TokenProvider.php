@@ -44,7 +44,7 @@ final class TokenProvider
         private readonly ?CacheInterface $cache = null,
         ?Closure $clock = null,
     ) {
-        $this->cacheKey = 'cerfahub_token_' . hash('sha256', $transport->baseUrl . "\0" . $clientId);
+        $this->cacheKey = 'cerfahub_token_' . hash('sha1', $transport->baseUrl . "\0" . $clientId);
         $this->clock = $clock ?? time(...);
     }
 

@@ -105,6 +105,20 @@ final class TokenTest extends TestCase
         self::assertSame('Bearer token-3', $requests[5]->getHeaderLine('Authorization'));
     }
 
+    public function testTheCacheKeyFitsWhatPsr16Guarantees(): void
+    {
+        $cache = new Psr16Cache($adapter = new ArrayAdapter());
+        $mock = new MockClient();
+        $mock->addResponse(MockHttp::token());
+        $mock->addResponse(MockHttp::json(200, []));
+
+        MockHttp::client($mock, $cache)->versions('15776');
+
+        $keys = array_keys($adapter->getValues());
+        self::assertCount(1, $keys);
+        self::assertMatchesRegularExpression('/^[A-Za-z0-9_.]{1,64}$/', $keys[0]);
+    }
+
     public function testAWrongSecretIsAnAuthenticationException(): void
     {
         $mock = new MockClient();
