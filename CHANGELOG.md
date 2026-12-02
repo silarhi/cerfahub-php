@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-02
+
 ### Fixed
 
 - `GeneratedPdf::save()` no longer raises a PHP warning beside its `RuntimeException` when the file cannot be written,
@@ -20,5 +22,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `cerfas()`, `cerfa()`, `versions()`, `schema()`, `validate()` and `generate()`, which returns a `GeneratedPdf`.
 - An exception per API error, all implementing `CerfaHubException`.
 
-[Unreleased]: https://github.com/silarhi/cerfahub-php/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/silarhi/cerfahub-php/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/silarhi/cerfahub-php/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/silarhi/cerfahub-php/releases/tag/v1.0.0

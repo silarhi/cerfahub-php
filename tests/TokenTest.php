@@ -199,6 +199,6 @@ final class TokenTest extends TestCase
         foreach ($mock->getRequests() as $request) {
             self::assertSame('cerfahub-php/' . Client::VERSION, $request->getHeaderLine('User-Agent'));
         }
-        self::assertSame('1.0.0', Client::VERSION);
+        self::assertSame('1.0.1', Client::VERSION);
     }
 }
