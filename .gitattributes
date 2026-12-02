@@ -1,10 +1,11 @@
-/.gitattributes export-ignore
-/.github export-ignore
-/.gitignore export-ignore
-/.laminas-ci.json export-ignore
-/.php-cs-fixer.dist.php export-ignore
+# Kept out of the Composer package (dist archives): development, CI and tooling files
+/.* export-ignore
+/tests export-ignore
+/CONTRIBUTING.md export-ignore
+/package.json export-ignore
 /phpstan.neon export-ignore
 /phpunit.xml.dist export-ignore
+/pnpm-lock.yaml export-ignore
+/pnpm-workspace.yaml export-ignore
 /rector.php export-ignore
 /renovate.json export-ignore
-/tests export-ignore
