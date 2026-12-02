@@ -34,7 +34,7 @@
         "psr/simple-cache": "^2.0 || ^3.0"
     },
     "require-dev": {
-        "ergebnis/composer-normalize": "^2.58.0",
+        "ergebnis/composer-normalize": "^2.59.0",
         "friendsofphp/php-cs-fixer": "^3.95.32",
         "nyholm/psr7": "^1.8.2",
         "php-http/mock-client": "^1.6",
