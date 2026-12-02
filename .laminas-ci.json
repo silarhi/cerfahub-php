@@ -1,4 +1,5 @@
 {
+    "extensions": ["pcov"],
     "exclude": [
         {
             "name": "README Linting"
@@ -18,6 +19,14 @@
                 "php": "@lowest",
                 "dependencies": "latest",
                 "command": "composer validate --strict && composer normalize --dry-run --diff"
+            }
+        },
+        {
+            "name": "PHPStan on the latest PHP",
+            "job": {
+                "php": "8.5",
+                "dependencies": "latest",
+                "command": "vendor/bin/phpstan analyse --no-progress"
             }
         }
     ]
