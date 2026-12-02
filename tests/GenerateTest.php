@@ -17,6 +17,7 @@ use Http\Mock\Client as MockClient;
 use Nyholm\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
+use RuntimeException;
 use Silarhi\CerfaHub\Exception\ValidationException;
 use Silarhi\CerfaHub\Tests\Support\MockHttp;
 
@@ -99,6 +100,17 @@ final class GenerateTest extends TestCase
 
         self::assertSame('%PDF-1.7 bytes', file_get_contents($path));
         unlink($path);
+    }
+
+    public function testSaveThrowsWhenTheFileCannotBeWritten(): void
+    {
+        $mock = $this->mock(new Response(200, [], '%PDF'));
+        $pdf = MockHttp::client($mock)->generate('15776', '02', ['a' => 1]);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Could not write the PDF to /nonexistent/cerfa.pdf: file_put_contents(/nonexistent/cerfa.pdf): Failed to open stream');
+
+        $pdf->save('/nonexistent/cerfa.pdf');
     }
 
     private function mock(ResponseInterface $response): MockClient
