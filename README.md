@@ -1,9 +1,58 @@
-# CerfaHub PHP SDK
+<p align="center">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/packagist/v/silarhi/cerfahub-php?style=for-the-badge&label=stable&color=0d6efd&labelColor=1a1a2e">
+        <img src="https://img.shields.io/packagist/v/silarhi/cerfahub-php?style=for-the-badge&label=stable&color=0d6efd"
+            alt="Latest Stable Version">
+    </picture>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/packagist/dt/silarhi/cerfahub-php?style=for-the-badge&color=198754&labelColor=1a1a2e">
+        <img src="https://img.shields.io/packagist/dt/silarhi/cerfahub-php?style=for-the-badge&color=198754" alt="Total Downloads">
+    </picture>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/packagist/l/silarhi/cerfahub-php?style=for-the-badge&color=6f42c1&labelColor=1a1a2e">
+        <img src="https://img.shields.io/packagist/l/silarhi/cerfahub-php?style=for-the-badge&color=6f42c1" alt="License">
+    </picture>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/packagist/php-v/silarhi/cerfahub-php?style=for-the-badge&color=777bb4&labelColor=1a1a2e">
+        <img src="https://img.shields.io/packagist/php-v/silarhi/cerfahub-php?style=for-the-badge&color=777bb4" alt="PHP Version">
+    </picture>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/actions/workflow/status/silarhi/cerfahub-php/continuous-integration.yml?style=for-the-badge&label=CI&color=20c997&branch=main&labelColor=1a1a2e">
+        <img src="https://img.shields.io/github/actions/workflow/status/silarhi/cerfahub-php/continuous-integration.yml?style=for-the-badge&label=CI&color=20c997&branch=main"
+            alt="CI Status">
+    </picture>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsilarhi%2Fcerfahub-php%2Fbadges%2Fcoverage.json&style=for-the-badge&labelColor=1a1a2e">
+        <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsilarhi%2Fcerfahub-php%2Fbadges%2Fcoverage.json&style=for-the-badge" alt="Coverage">
+    </picture>
+</p>
 
-The PHP client of the [CerfaHub API](https://cerfahub.fr/api): send the data of a French CERFA form as JSON, get back
-the official PDF, filled in.
+<h1 align="center">CerfaHub PHP SDK</h1>
 
-The client requests the OAuth2 token, keeps and renews it, and turns each API error into an exception.
+<p align="center">
+    <strong>Fill the official French CERFA forms in PDF from JSON, with the CerfaHub API.</strong><br>
+    Send the data of a form, get back the official PDF, filled in.
+</p>
+
+<p align="center">
+    📖 <a href="https://cerfahub.fr/api"><strong>API documentation</strong></a>
+</p>
+
+---
+
+## Features
+
+- **OAuth2 handled** - the client requests the client credentials token, keeps it and renews it, in memory or in your
+  PSR-16 cache.
+- **Every endpoint** - list the forms, read a form, its versions and its JSON schema, validate data, generate the PDF.
+- **One exception per API error** - a validation error gives each faulty field, a rate limit the seconds to wait.
+- **Your HTTP client** - any PSR-18 client, discovered automatically (Symfony HttpClient, Guzzle...).
+- **Test keys** - a `test_` key generates SPÉCIMEN PDFs that do not count towards your plan, with no other change.
+
+## Requirements
+
+- PHP 8.2+
+- A PSR-18 HTTP client and a PSR-17 factory, for example `symfony/http-client` and `nyholm/psr7`
 
 ## Installation
 
@@ -11,10 +60,13 @@ The client requests the OAuth2 token, keeps and renews it, and turns each API er
 composer require silarhi/cerfahub-php
 ```
 
-PHP 8.2 or later. The SDK uses your project's PSR-18 HTTP client (Symfony HttpClient, Guzzle...), discovered
-automatically: if your project has none, add one, for example `composer require symfony/http-client nyholm/psr7`.
+If your project has no PSR-18 client yet, add one:
 
-## Your first PDF
+```bash
+composer require symfony/http-client nyholm/psr7
+```
+
+## Quick start
 
 Create an API key from your CerfaHub dashboard, then:
 
@@ -36,9 +88,6 @@ $pdf->save('cession.pdf');
 The fields of each form, their types and their constraints are in its schema (`schema()`) and in the API tab of its
 page on [cerfahub.fr](https://cerfahub.fr/cerfa). Field names are in French, as on the forms themselves.
 
-A `test_` key (Test environment) works without any other change: its PDFs are stamped SPÉCIMEN and do not count
-towards your plan.
-
 ## The token in a web application
 
 A token is valid for one hour. The client keeps it in memory, which is enough for a script or a worker. In a web
@@ -57,14 +106,14 @@ the API URL.
 
 ## Methods
 
-| Method                                                    | Returns                                                                            |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `cerfas()`                                                | the list of available CERFA forms                                                  |
-| `cerfa($numero, $version = 'latest')`                     | a CERFA form                                                                       |
-| `versions($numero)`                                       | its versions (millésimes)                                                          |
-| `schema($numero, $version = 'latest')`                    | its JSON schema, under the `schema` key                                            |
+| Method                                                    | Returns                                                                           |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `cerfas()`                                                | the list of available CERFA forms                                                 |
+| `cerfa($numero, $version = 'latest')`                     | a CERFA form                                                                      |
+| `versions($numero)`                                       | its versions (millésimes)                                                         |
+| `schema($numero, $version = 'latest')`                    | its JSON schema, under the `schema` key                                           |
 | `validate($numero, $version, $data)`                      | `['valid' => true, 'cerfa' => ..., 'version' => ...]`, with no PDF and no billing |
-| `generate($numero, $version, $data, storeDocument: true)` | a `GeneratedPdf`                                                                   |
+| `generate($numero, $version, $data, storeDocument: true)` | a `GeneratedPdf`                                                                  |
 
 `$version` is `latest` or a two-digit number (`02`). `latest` follows the newest version: in production, pin it, and
 move to the next one once you have tested it.
@@ -107,6 +156,17 @@ try {
 
 The client does not retry on its own after a 429: it is up to you to wait or to queue the call.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+<p align="center">
+    Built with care by <a href="https://github.com/silarhi">SILARHI</a>.<br>
+    If the CerfaHub PHP SDK saves you time, consider giving it a star on GitHub.
+</p>
