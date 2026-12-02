@@ -118,6 +118,28 @@ final class ErrorsTest extends TestCase
         }
     }
 
+    public function testAJsonAnswerThatIsNotAnObjectIsAnUnexpectedResponse(): void
+    {
+        $mock = new MockClient();
+        $mock->addResponse(MockHttp::json(200, 'not an object'));
+
+        $this->expectException(UnexpectedResponseException::class);
+        $this->expectExceptionMessage('not an object');
+
+        MockHttp::client($mock)->cerfa('15776');
+    }
+
+    public function testAJsonAnswerThatIsNotAListIsAnUnexpectedResponse(): void
+    {
+        $mock = new MockClient();
+        $mock->addResponse(MockHttp::json(200, ['numero' => '15776']));
+
+        $this->expectException(UnexpectedResponseException::class);
+        $this->expectExceptionMessage('not a list');
+
+        MockHttp::client($mock)->cerfas();
+    }
+
     public function testATokenAnswerWithoutTokenIsAnUnexpectedResponse(): void
     {
         $mock = new MockClient();

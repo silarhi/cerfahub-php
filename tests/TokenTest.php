@@ -163,6 +163,21 @@ final class TokenTest extends TestCase
         }
     }
 
+    public function testA403KeepsTheTokenAndIsAnAuthenticationException(): void
+    {
+        $mock = new MockClient();
+        $mock->addResponse(MockHttp::token());
+        $mock->addResponse(MockHttp::json(403, ['title' => 'Forbidden', 'status' => 403]));
+
+        try {
+            MockHttp::client($mock)->versions('15776');
+            self::fail('No exception');
+        } catch (AuthenticationException $exception) {
+            self::assertSame(403, $exception->getStatus());
+            self::assertCount(2, $mock->getRequests());
+        }
+    }
+
     public function testANetworkFailureIsATransportException(): void
     {
         $mock = new MockClient();
