@@ -1,5 +1,4 @@
 {
-    "extensions": ["pcov"],
     "exclude": [
         {
             "name": "README Linting"
