@@ -50,8 +50,8 @@ final readonly class GeneratedPdf
 
     public function save(string $path): void
     {
-        if (false === file_put_contents($path, $this->content)) {
-            throw new RuntimeException(sprintf('Could not write the PDF to %s', $path));
+        if (false === @file_put_contents($path, $this->content)) {
+            throw new RuntimeException(sprintf('Could not write the PDF to %s: %s', $path, error_get_last()['message'] ?? 'unknown error'));
         }
     }
 
